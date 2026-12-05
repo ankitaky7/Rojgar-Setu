@@ -1,12 +1,40 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
+import { AuthProvider } from './context/AuthContext';
+import { SocketProvider } from './context/SocketContext';
+import Auth from './pages/Auth';
+import EmployerDashboard from './pages/EmployerDashboard';
+import Landing from './pages/Landing';
+import WorkerDashboard from './pages/WorkerDashboard';
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-canvas-bg text-deep-slate flex items-center justify-center p-gutter-md">
-      <div className="bg-card-bg border border-card-border rounded-md p-gutter-lg max-w-md w-full flex flex-col gap-gutter-sm text-center">
-        <h1 className="font-headline text-headline-sm text-deep-slate">Rojgar Setu</h1>
-        <p className="font-body text-body-md text-neutral-text">
-          Workspace scaffold initialized. Design tokens and API client ready.
-        </p>
-      </div>
-    </div>
+    <BrowserRouter>
+      <AuthProvider>
+        <SocketProvider>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route
+              path="/discover"
+              element={
+                <ProtectedRoute allowedRole="employer">
+                  <EmployerDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/worker/dashboard"
+              element={
+                <ProtectedRoute allowedRole="worker">
+                  <WorkerDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </SocketProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
