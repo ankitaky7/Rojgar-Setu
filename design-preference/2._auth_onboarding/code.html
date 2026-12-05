@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up &amp; Onboarding — Rojgar Setu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt-blue': '#2563EB',
+        'cobalt-blue-hover': '#1D4ED8',
+        'cobalt-blue-tint': '#EEF0FF',
+        'cobalt-blue-border': '#B4C5FF',
+        'deep-slate': '#0F172A',
+        'deep-slate-muted': '#334155',
+        'emerald-green': '#16A34A',
+        'emerald-green-tint': '#ECFDF5',
+        'emerald-green-border': '#A7F3D0',
+        'canvas-bg': '#F8FAFC',
+        'card-bg': '#FFFFFF',
+        'card-border': '#E2E8F0',
+        'neutral-text': '#475569',
+        'neutral-subtle': '#64748B',
+        'warning-amber': '#D97706',
+        'warning-tint': '#FEF3C7',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#00174B',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#15803D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECFDF5',
+        'light-on-tertiary-container': '#002109',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Deep Slate Brand & Radar Panel -->
+    <aside class="lg:col-span-5 bg-deep-slate text-light-on-secondary p-gutter-lg sm:p-gutter-xl flex flex-col justify-between relative overflow-hidden">
+      <!-- Subtle Radar Grid Visual -->
+      <div class="absolute inset-0 pointer-events-none opacity-25" aria-hidden="true">
+        <svg class="w-full h-full" viewBox="0 0 480 640" fill="none">
+          <defs>
+            <pattern id="radar-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="1"></path>
+            </pattern>
+          </defs>
+          <rect width="480" height="640" fill="url(#radar-grid)"></rect>
+          <circle cx="240" cy="340" r="90" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 4"></circle>
+          <circle cx="240" cy="340" r="165" stroke="#475569" stroke-width="1"></circle>
+          <circle cx="240" cy="340" r="240" stroke="#334155" stroke-width="1"></circle>
+          <circle cx="240" cy="340" r="6" fill="#2563EB"></circle>
+          <circle cx="178" cy="275" r="5" fill="#16A34A"></circle>
+          <circle cx="305" cy="390" r="5" fill="#16A34A"></circle>
+          <circle cx="290" cy="255" r="5" fill="#16A34A"></circle>
+        </svg>
+      </div>
+
+      <!-- Top Logo -->
+      <div class="relative z-10 flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17h16"></path>
+            <path d="M4 17c2-4 5-6 8-6s6 2 8 6"></path>
+            <path d="M12 11V4"></path>
+            <circle cx="12" cy="4" r="1.5" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-secondary">Rojgar Setu</span>
+      </div>
+
+      <!-- Center Value Props -->
+      <div class="relative z-10 my-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-secondary text-balance">Direct Daily-Wage Work, Zero Commission.</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-outline text-pretty">Join thousands of verified tradespeople and homeowners across Indian neighbourhoods.</p>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-md">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-emerald-green text-title-lg mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-secondary">3–10 km Hyper-Local Radar</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Match with jobs or workers within walking or short-ride distance.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-emerald-green text-title-lg mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-secondary">100% Transparent ₹/Day Rates</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">No hidden contractor cuts. Agreed daily wage goes straight to the worker.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-emerald-green text-title-lg mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-secondary">Instant Razorpay Payouts</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Verified UPI, card, and netbanking checkout for every 1–3 day booking.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Footer Note -->
+      <div class="relative z-10 flex items-center gap-gutter-sm pt-gutter-md border-t border-deep-slate-muted">
+        <span class="material-symbols-outlined text-emerald-green text-title-md" aria-hidden="true">shield</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-outline">Aadhaar &amp; Phone OTP verified profiles</span>
+      </div>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <main class="lg:col-span-7 flex items-center justify-center p-gutter-md sm:p-gutter-xl">
+      <div class="w-full max-w-lg bg-card-bg border border-card-border rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Log In / Create Account Tabs -->
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 p-1 rounded bg-light-surface-container border border-card-border">
+          <button id="tab-login" role="tab" aria-selected="false" type="button" class="py-2 rounded-sm font-label text-label-lg text-neutral-text hover:text-deep-slate transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Log In</span>
+          </button>
+          <button id="tab-signup" role="tab" aria-selected="true" type="button" class="py-2 rounded-sm bg-card-bg border border-card-border font-label text-label-lg text-deep-slate transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Create Account</span>
+          </button>
+        </div>
+
+        <!-- Role Toggle Pills -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">I want to</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="role-hire" type="button" aria-pressed="false" class="py-2.5 px-gutter-md rounded-full border border-card-border bg-card-bg text-neutral-text hover:border-deep-slate font-label text-label-lg flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg">Hire Workers</span>
+            </button>
+            <button id="role-work" type="button" aria-pressed="true" class="py-2.5 px-gutter-md rounded-full border border-deep-slate bg-deep-slate text-light-on-secondary font-label text-label-lg flex items-center justify-center gap-gutter-xs transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">construction</span>
+              <span data-design-text-token="label-lg">Find Work</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <!-- Full Name -->
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Full Name</span>
+            <input type="text" value="Suresh Mandal" placeholder="Enter your full name" class="w-full rounded border border-card-border bg-card-bg px-3 py-2.5 text-body-md text-deep-slate placeholder:text-neutral-subtle focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">
+          </label>
+
+          <!-- Email & Phone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Email</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-neutral-subtle text-title-md pointer-events-none" aria-hidden="true">mail</span>
+                <input type="email" value="suresh.mandal@rojgarsetu.in" placeholder="you@example.com" inputmode="email" class="w-full rounded border border-card-border bg-card-bg pl-10 pr-3 py-2.5 text-body-md text-deep-slate placeholder:text-neutral-subtle focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">
+              </div>
+            </label>
+
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Phone</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-neutral-subtle text-title-md pointer-events-none" aria-hidden="true">call</span>
+                <input type="tel" value="+91 98304 51209" placeholder="+91 98XXX XXXXX" inputmode="numeric" class="w-full rounded border border-card-border bg-card-bg pl-10 pr-3 py-2.5 text-body-md text-deep-slate tabular-nums placeholder:text-neutral-subtle focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">
+              </div>
+            </label>
+          </div>
+
+          <!-- Password -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Password</span>
+            <input type="password" value="••••••••••••" placeholder="Create a password" autocomplete="new-password" class="w-full rounded border border-card-border bg-card-bg px-3 py-2.5 text-body-md text-deep-slate placeholder:text-neutral-subtle focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">
+          </label>
+
+          <!-- Selectable Worker Trade Chips -->
+          <div id="worker-trade-section" class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Select Your Primary Trade</span>
+            <div class="flex flex-wrap gap-gutter-sm" id="trade-chips">
+              <!-- COMPONENT: chip-action -->
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="trade-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Plumber</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="trade-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Mason</span>
+              </button>
+              <!-- COMPONENT: chip-filter-active -->
+              <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="trade-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Electrician</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="trade-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Carpenter</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="trade-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate transition-colors duration-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Helper</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Expected Daily Rate -->
+          <label id="worker-rate-section" data-component-id="input-field-rate" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Expected Daily Rate (₹/day)</span>
+            <div class="relative flex items-center">
+              <span class="absolute left-3 font-headline text-title-md text-deep-slate pointer-events-none">₹</span>
+              <input type="number" value="700" min="300" max="3000" step="50" inputmode="numeric" class="w-full rounded border border-card-border bg-card-bg pl-8 pr-16 py-2.5 text-body-md font-semibold text-deep-slate tabular-nums focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">
+              <span class="absolute right-3 font-body text-body-sm text-neutral-subtle pointer-events-none">/ day</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-subtle">Typical Electrician rate in Kolkata: ₹650 – ₹850/day</span>
+          </label>
+
+          <!-- Submit CTA -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary hover:bg-cobalt-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-blue transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Account &amp; Go Online</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.trade-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.className = 'trade-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate transition-colors duration-state-change';
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.className = 'trade-chip inline-flex items-center px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary transition-colors duration-state-change';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

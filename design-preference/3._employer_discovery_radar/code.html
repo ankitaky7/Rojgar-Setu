@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Nearby Workers — Rojgar Setu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt-blue': '#2563EB',
+        'cobalt-blue-hover': '#1D4ED8',
+        'cobalt-blue-tint': '#EEF0FF',
+        'cobalt-blue-border': '#B4C5FF',
+        'deep-slate': '#0F172A',
+        'deep-slate-muted': '#334155',
+        'emerald-green': '#16A34A',
+        'emerald-green-tint': '#ECFDF5',
+        'emerald-green-border': '#A7F3D0',
+        'canvas-bg': '#F8FAFC',
+        'card-bg': '#FFFFFF',
+        'card-border': '#E2E8F0',
+        'neutral-text': '#475569',
+        'neutral-subtle': '#64748B',
+        'warning-amber': '#D97706',
+        'warning-tint': '#FEF3C7',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#00174B',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#15803D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECFDF5',
+        'light-on-tertiary-container': '#002109',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Application Bar -->
+    <header class="bg-card-bg border-b border-card-border sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="#" class="flex items-center gap-gutter-sm shrink-0">
+            <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 17h16"></path>
+                <path d="M4 17c2-4 5-6 8-6s6 2 8 6"></path>
+                <path d="M12 11V4"></path>
+                <circle cx="12" cy="4" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate hidden sm:inline">Rojgar Setu</span>
+          </a>
+
+          <!-- Detected GPS Location Pill -->
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-canvas-bg border border-card-border text-deep-slate hover:bg-light-surface-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-body-lg text-cobalt-blue" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Near Sector 5, Kolkata · Change</span>
+          </button>
+        </div>
+
+        <!-- Search & User Avatar -->
+        <div class="flex items-center gap-gutter-md flex-1 justify-end max-w-md">
+          <label class="relative hidden md:flex items-center flex-1">
+            <span class="material-symbols-outlined absolute left-3 text-neutral-subtle text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search plumber, pipe repair, Sector 5..." class="w-full rounded-full border border-card-border bg-canvas-bg pl-9 pr-4 py-1.5 text-body-md text-deep-slate placeholder:text-neutral-subtle focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">
+          </label>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMsoHugUhxrXZjjPdMCZZsde9e80O9XAOiN26_dfCjzJXrpw0ba5Usdw-UNzIvmKDmSG3X08mJRvhamNRUDtZRn48FXNiKnoKijJ6EyjIORrPlujyymUuzSPVxQXXw2Rfi5Gw4Hys2CGFe1aPr7FjUUzBDbx55U7E16blKYBfxtihwNh4ObUWaiNn4gYQksTz4lW155KI-fw5pxwEZXlNYx4fwXh2AOAyBjI_K3F4k1WmR9tFx2UyiLCEtEKg6" alt="Arjun Mehta profile" class="w-9 h-9 rounded-full object-cover border border-card-border shrink-0">
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter Toolbar -->
+    <section aria-label="Worker filters" class="bg-card-bg border-b border-card-border">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-page-margin py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Trade Chips -->
+        <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Trade filter">
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate font-label text-label-md transition-colors duration-state-change">All</button>
+          <button type="button" aria-pressed="true" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary border border-light-primary font-label text-label-md transition-colors duration-state-change">Plumber</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate font-label text-label-md transition-colors duration-state-change">Mason</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate font-label text-label-md transition-colors duration-state-change">Electrician</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate font-label text-label-md transition-colors duration-state-change">Carpenter</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-card-bg border border-card-border text-neutral-text hover:border-deep-slate font-label text-label-md transition-colors duration-state-change">Helper</button>
+        </div>
+
+        <!-- Radius Slider & View Toggle -->
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <label for="radius-slider" data-design-text-token="label-md" class="font-label text-label-md text-deep-slate tabular-nums">Radius: <span id="radius-value">5</span> km</label>
+            <input id="radius-slider" type="range" min="3" max="10" value="5" class="w-28 accent-cobalt-blue cursor-pointer">
+          </div>
+
+          <div role="group" aria-label="Workspace view" class="inline-flex rounded bg-light-surface-container p-0.5 border border-card-border">
+            <button type="button" class="px-3 py-1 rounded-sm bg-card-bg border border-card-border text-deep-slate font-label text-label-md">Split</button>
+            <button type="button" class="px-3 py-1 rounded-sm text-neutral-text hover:text-deep-slate font-label text-label-md">List</button>
+            <button type="button" class="px-3 py-1 rounded-sm text-neutral-text hover:text-deep-slate font-label text-label-md">Map</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 40/60 Split Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left 40% (5 cols): Scrollable Worker Cards -->
+      <section aria-label="Nearby workers list" class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">4 Plumbers &amp; Trades Nearby</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-tertiary">Live GPS</span>
+        </div>
+
+        <!-- Worker Card 1 (Active / Highlighted) -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-card-bg border-2 border-cobalt-blue rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="relative shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnwJ2EnLwZo9sUPBcS7qut_dYzPMa0V4WqONH93qMwBPvIZUQFQy5ZvD4LPy6-mJJYoCGpfu43hUzmMx5u3GndBLLYC7R8c6s2MGbIu7x8-6FeTESopvaWBuiORcDe4a-LXItpA0E0BNXGXhgXkK3pbPIwQUs6IbJAdh11nDq5Fe935IiRN7BzcWMBz1m1pi1EnfseRYZH01dkmXI1wcr_KRnKCjP53ihU8YGXtJTE6hev0B4xbP38djceW7Wd" alt="Ramesh Kumar" class="w-12 h-12 rounded-full object-cover border border-card-border">
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-green ring-2 ring-card-bg animate-pulse" aria-label="Online now"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Ramesh Kumar</h2>
+                  <!-- COMPONENT: badge-success -->
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-green-tint border border-emerald-green-border text-light-tertiary">
+                    <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-gutter-sm mt-0.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-cobalt-blue-tint text-light-primary font-label text-label-sm">Plumber</span>
+                  <span class="font-body text-body-sm text-neutral-text tabular-nums">1.2 km away</span>
+                  <span class="inline-flex items-center gap-0.5 font-label text-label-sm text-deep-slate tabular-nums">
+                    <span class="material-symbols-outlined text-warning-amber text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.8
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums">₹650<span class="font-body text-body-sm text-neutral-subtle">/day</span></p>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-card-border">
+            <button type="button" class="flex-1 py-2 px-gutter-md rounded bg-card-bg border border-card-border text-deep-slate hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">View Details</span>
+            </button>
+            <button type="button" class="flex-1 py-2 px-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-cobalt-blue-hover font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Hire Now</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Worker Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-card-bg border border-card-border rounded-md p-gutter-md flex flex-col gap-gutter-md hover:border-light-outline transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="relative shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBIEBdb8hr9nKZAXJWsILC_DI0v6pY07hszFuyh5Plcx1Dm3jjoH7sCHezfuTI8jnJ0lMEKgCoFxYR8lq8eaN_4U3D0VPamuUh7ErkUc1uPeBPL5FKl3XgsqGifY38JJu-88ZiYPANLzUrtUCrS8tPNO2aVd_p1gaZt6CkeAo2HpXix_Hi7oeecjAP5sOe2ehshmsOX3nXttUIFrDwTRMwPwnrqrEcITLFA3XuKgtdV6AZIjzYBHQVwWRD47NLUbvw3kBA" alt="Suresh Mandal" class="w-12 h-12 rounded-full object-cover border border-card-border">
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-green ring-2 ring-card-bg animate-pulse" aria-label="Online now"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Suresh Mandal</h2>
+                  <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-green-tint border border-emerald-green-border text-light-tertiary">
+                    <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-gutter-sm mt-0.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-light-secondary-container text-deep-slate font-label text-label-sm">Electrician</span>
+                  <span class="font-body text-body-sm text-neutral-text tabular-nums">1.8 km away</span>
+                  <span class="inline-flex items-center gap-0.5 font-label text-label-sm text-deep-slate tabular-nums">
+                    <span class="material-symbols-outlined text-warning-amber text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.9
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums">₹700<span class="font-body text-body-sm text-neutral-subtle">/day</span></p>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-card-border">
+            <button type="button" class="flex-1 py-2 px-gutter-md rounded bg-card-bg border border-card-border text-deep-slate hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">View Details</span>
+            </button>
+            <button type="button" class="flex-1 py-2 px-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-cobalt-blue-hover font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Hire Now</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Worker Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-card-bg border border-card-border rounded-md p-gutter-md flex flex-col gap-gutter-md hover:border-light-outline transition-colors duration-state-change">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="relative shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBs4LbeWEjK4arP4IV8YOcuxg2CjCxa75vUe90nkZSkqZo24FTV9ya1_ZEdNElXqNs2ODyRWgDEyl1Z3RcIghZ8ADDWmMdEkigzty8kb3yw41CcEG1YJjhb7I4y47JEWLb8H_06R7T2JfW_D7k-QGMr5ofLGBR2A3XryeeDIMHZJb-_7cBCxNWqOR_RD6v91A8kPuksdfNc8mJjbYM9wN7EobyrzTSFLYh5rYqZIpgDhTuK1UQXGYrDYBWiwjE" alt="Mahesh Das" class="w-12 h-12 rounded-full object-cover border border-card-border">
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-green ring-2 ring-card-bg animate-pulse" aria-label="Online now"></span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Mahesh Das</h2>
+                  <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-green-tint border border-emerald-green-border text-light-tertiary">
+                    <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                  </span>
+                </div>
+                <div class="flex items-center gap-gutter-sm mt-0.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-light-secondary-container text-deep-slate font-label text-label-sm">Mason</span>
+                  <span class="font-body text-body-sm text-neutral-text tabular-nums">2.4 km away</span>
+                  <span class="inline-flex items-center gap-0.5 font-label text-label-sm text-deep-slate tabular-nums">
+                    <span class="material-symbols-outlined text-warning-amber text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    4.7
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate tabular-nums">₹750<span class="font-body text-body-sm text-neutral-subtle">/day</span></p>
+            </div>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-card-border">
+            <button type="button" class="flex-1 py-2 px-gutter-md rounded bg-card-bg border border-card-border text-deep-slate hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">View Details</span>
+            </button>
+            <button type="button" class="flex-1 py-2 px-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-cobalt-blue-hover font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Hire Now</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Right 60% (7 cols): Interactive Radar Street Map -->
+      <section aria-label="Live GPS radar map" class="lg:col-span-7 bg-card-bg border border-card-border rounded-lg overflow-hidden relative min-h-[560px]">
+        <!-- Stylized Sector 5 Kolkata Street Map -->
+        <svg class="w-full h-full min-h-[560px] bg-light-surface-container block" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- City Blocks -->
+          <rect width="800" height="620" fill="#F1F5F9"></rect>
+          <!-- Green Park Areas -->
+          <rect x="60" y="70" width="120" height="80" rx="8" fill="#DCFCE7"></rect>
+          <rect x="580" y="380" width="140" height="90" rx="8" fill="#DCFCE7"></rect>
+          <!-- Salt Lake Canal / Water -->
+          <path d="M 0 530 Q 250 490 500 540 T 800 510 L 800 620 L 0 620 Z" fill="#DBEAFE"></path>
+          <!-- Major & Minor Roads -->
+          <path d="M 0 180 L 800 180 M 0 320 L 800 320 M 0 440 L 800 440" stroke="#FFFFFF" stroke-width="10"></path>
+          <path d="M 190 0 L 190 620 M 400 0 L 400 620 M 610 0 L 610 620" stroke="#FFFFFF" stroke-width="10"></path>
+          <path d="M 80 0 L 80 620 M 300 0 L 300 620 M 510 0 L 510 620 M 710 0 L 710 620" stroke="#E2E8F0" stroke-width="4"></path>
+          <path d="M 0 90 L 800 90 M 0 250 L 800 250 M 0 380 L 800 380" stroke="#E2E8F0" stroke-width="4"></path>
+          <!-- Road Labels -->
+          <text x="415" y="175" fill="#64748B" font-size="11" font-family="Instrument Sans, sans-serif" font-weight="600">Salt Lake Sector V Main Rd</text>
+          <text x="198" y="295" fill="#64748B" font-size="11" font-family="Instrument Sans, sans-serif" font-weight="600">College More</text>
+          <text x="530" y="315" fill="#64748B" font-size="11" font-family="Instrument Sans, sans-serif" font-weight="600">Webel Crossing</text>
+
+          <!-- Translucent Cobalt Blue 5 km Radar Circle -->
+          <circle id="radar-circle" cx="400" cy="300" r="190" fill="#2563EB" fill-opacity="0.10" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 4"></circle>
+          <circle cx="400" cy="300" r="95" fill="none" stroke="#2563EB" stroke-opacity="0.25" stroke-width="1"></circle>
+
+          <!-- Employer Deep Slate Center Pin -->
+          <circle cx="400" cy="300" r="16" fill="#0F172A" fill-opacity="0.18"></circle>
+          <circle cx="400" cy="300" r="8" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.5"></circle>
+        </svg>
+
+        <!-- Custom Worker Pins Overlaid on Map -->
+        <!-- Active Worker Pin: Ramesh ₹650 -->
+        <button type="button" class="absolute top-[36%] left-[38%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary shadow-md border-2 border-card-bg font-label text-label-md tabular-nums">
+          <span class="w-2 h-2 rounded-full bg-emerald-green-tint" aria-hidden="true"></span>
+          <span>₹650</span>
+        </button>
+
+        <!-- Worker Pin: Suresh ₹700 -->
+        <button type="button" class="absolute top-[28%] left-[62%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-deep-slate text-light-on-secondary shadow-md border-2 border-card-bg font-label text-label-md tabular-nums hover:bg-light-primary transition-colors">
+          <span class="w-2 h-2 rounded-full bg-emerald-green" aria-hidden="true"></span>
+          <span>₹700</span>
+        </button>
+
+        <!-- Worker Pin: Mahesh ₹750 -->
+        <button type="button" class="absolute top-[58%] left-[56%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-deep-slate text-light-on-secondary shadow-md border-2 border-card-bg font-label text-label-md tabular-nums hover:bg-light-primary transition-colors">
+          <span class="w-2 h-2 rounded-full bg-emerald-green" aria-hidden="true"></span>
+          <span>₹750</span>
+        </button>
+
+        <!-- Map Legend Pill -->
+        <div class="absolute top-gutter-md left-gutter-md px-3 py-1.5 rounded-full bg-card-bg border border-card-border shadow-sm flex items-center gap-gutter-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-cobalt-blue" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate tabular-nums">5 km Radar · Sector 5</span>
+        </div>
+
+        <!-- Active Floating Worker Preview Card -->
+        <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md sm:left-auto sm:w-80 bg-card-bg border border-card-border rounded-md p-gutter-md shadow-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnwJ2EnLwZo9sUPBcS7qut_dYzPMa0V4WqONH93qMwBPvIZUQFQy5ZvD4LPy6-mJJYoCGpfu43hUzmMx5u3GndBLLYC7R8c6s2MGbIu7x8-6FeTESopvaWBuiORcDe4a-LXItpA0E0BNXGXhgXkK3pbPIwQUs6IbJAdh11nDq5Fe935IiRN7BzcWMBz1m1pi1EnfseRYZH01dkmXI1wcr_KRnKCjP53ihU8YGXtJTE6hev0B4xbP38djceW7Wd" alt="Ramesh Kumar" class="w-11 h-11 rounded-full object-cover border border-card-border shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-deep-slate truncate">Ramesh Kumar</p>
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-deep-slate tabular-nums">₹650/day</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-text">Plumber · 1.2 km away · 4.8 ★</p>
+            </div>
+          </div>
+          <button type="button" class="w-full py-2 px-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-cobalt-blue-hover font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Hire Now</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var slider = document.getElementById('radius-slider');
+      var output = document.getElementById('radius-value');
+      var circle = document.getElementById('radar-circle');
+      if (slider && output && circle) {
+        slider.addEventListener('input', function () {
+          output.textContent = slider.value;
+          circle.setAttribute('r', String(90 + Number(slider.value) * 20));
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

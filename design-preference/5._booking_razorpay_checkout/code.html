@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Booking &amp; Pay — Rojgar Setu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cobalt-blue': '#2563EB',
+        'cobalt-blue-hover': '#1D4ED8',
+        'cobalt-blue-tint': '#EEF0FF',
+        'cobalt-blue-border': '#B4C5FF',
+        'deep-slate': '#0F172A',
+        'deep-slate-muted': '#334155',
+        'emerald-green': '#16A34A',
+        'emerald-green-tint': '#ECFDF5',
+        'emerald-green-border': '#A7F3D0',
+        'canvas-bg': '#F8FAFC',
+        'card-bg': '#FFFFFF',
+        'card-border': '#E2E8F0',
+        'neutral-text': '#475569',
+        'neutral-subtle': '#64748B',
+        'warning-amber': '#D97706',
+        'warning-tint': '#FEF3C7',
+        'light-primary': '#2563EB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EEF0FF',
+        'light-on-primary-container': '#00174B',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1F5F9',
+        'light-on-secondary-container': '#0F172A',
+        'light-tertiary': '#15803D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ECFDF5',
+        'light-on-tertiary-container': '#002109',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'light-outline-variant': '#E2E8F0',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface-container text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative flex items-center justify-center p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Map Backdrop -->
+    <div class="fixed inset-0 pointer-events-none" aria-hidden="true">
+      <svg class="w-full h-full object-cover" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice">
+        <rect width="1280" height="800" fill="#E2E8F0"></rect>
+        <path d="M 0 200 L 1280 200 M 0 420 L 1280 420 M 0 640 L 1280 640" stroke="#F8FAFC" stroke-width="14"></path>
+        <path d="M 280 0 L 280 800 M 640 0 L 640 800 M 980 0 L 980 800" stroke="#F8FAFC" stroke-width="14"></path>
+        <circle cx="640" cy="400" r="240" fill="#2563EB" fill-opacity="0.08" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 4"></circle>
+      </svg>
+      <div class="absolute inset-0 bg-deep-slate/50"></div>
+    </div>
+
+    <!-- Centered 480px Checkout Modal -->
+    <main role="dialog" aria-modal="true" aria-labelledby="modal-title" class="relative z-10 w-full max-w-[480px] bg-card-bg border border-card-border rounded-lg shadow-2xl overflow-hidden flex flex-col">
+
+      <!-- Modal Top Bar -->
+      <div class="px-gutter-lg py-4 border-b border-card-border flex items-center justify-between">
+        <h1 id="modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-deep-slate">Confirm Direct Booking</h1>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close booking modal" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-canvas-bg border border-card-border text-neutral-text hover:text-deep-slate transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Worker Header -->
+        <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-card-border">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnwJ2EnLwZo9sUPBcS7qut_dYzPMa0V4WqONH93qMwBPvIZUQFQy5ZvD4LPy6-mJJYoCGpfu43hUzmMx5u3GndBLLYC7R8c6s2MGbIu7x8-6FeTESopvaWBuiORcDe4a-LXItpA0E0BNXGXhgXkK3pbPIwQUs6IbJAdh11nDq5Fe935IiRN7BzcWMBz1m1pi1EnfseRYZH01dkmXI1wcr_KRnKCjP53ihU8YGXtJTE6hev0B4xbP38djceW7Wd" alt="Ramesh Kumar" class="w-12 h-12 rounded-full object-cover border border-card-border shrink-0">
+            <div class="min-w-0">
+              <div class="flex items-center gap-gutter-xs flex-wrap">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Ramesh Kumar</h2>
+                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-green-tint border border-emerald-green-border text-light-tertiary">
+                  <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+                </span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-text tabular-nums">Plumber · 1.2 km away</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-green-tint text-light-tertiary font-label text-label-sm shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-green" aria-hidden="true"></span>
+            Available Now
+          </span>
+        </div>
+
+        <!-- 1-3 Day Selectable Duration Cards -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Select Job Duration (1–3 Days)</span>
+          <div class="grid grid-cols-3 gap-gutter-sm" id="duration-cards">
+            <button type="button" data-days="1" class="duration-card rounded border border-card-border bg-card-bg p-3 text-left hover:border-cobalt-blue transition-colors duration-state-change">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">1 Day</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-text tabular-nums">₹650</p>
+            </button>
+            <button type="button" data-days="2" class="duration-card rounded border-2 border-cobalt-blue bg-cobalt-blue-tint p-3 text-left transition-colors duration-state-change">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">2 Days</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">₹1,300</p>
+            </button>
+            <button type="button" data-days="3" class="duration-card rounded border border-card-border bg-card-bg p-3 text-left hover:border-cobalt-blue transition-colors duration-state-change">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">3 Days</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-text tabular-nums">₹1,950</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Start Date/Time & GPS Work Address -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Start Date</span>
+            <input type="date" value="2026-12-05" class="w-full rounded border border-card-border bg-card-bg px-3 py-2 text-body-md text-deep-slate focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Arrival Time</span>
+            <input type="time" value="09:00" class="w-full rounded border border-card-border bg-card-bg px-3 py-2 text-body-md text-deep-slate focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">GPS Work Address &amp; Landmark</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-cobalt-blue text-title-md pointer-events-none" aria-hidden="true">location_on</span>
+            <input type="text" value="Plot 42, Sector 5, Salt Lake · Near Webel More" class="w-full rounded border border-card-border bg-card-bg pl-9 pr-3 py-2 text-body-md text-deep-slate focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-deep-slate">Short Task Description</span>
+          <textarea rows="2" class="w-full rounded border border-card-border bg-card-bg px-3 py-2 text-body-md text-deep-slate focus:border-cobalt-blue focus:ring-1 focus:ring-cobalt-blue">Fix kitchen sink leakage and replace two bathroom angle valves.</textarea>
+        </label>
+
+        <!-- Inset Wage Breakdown Box -->
+        <div class="rounded-md bg-canvas-bg border border-card-border p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between text-body-md text-neutral-text">
+            <span id="wage-label" data-design-text-token="body-md">Daily Wage (₹650 × 2 Days)</span>
+            <span id="wage-amount" data-design-text-token="label-lg" class="font-label text-label-lg text-deep-slate tabular-nums">₹1,300</span>
+          </div>
+          <div class="flex items-center justify-between text-body-md">
+            <span data-design-text-token="body-md" class="text-neutral-text">Middleman Commission</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-tertiary tabular-nums">₹0</span>
+          </div>
+          <div class="pt-gutter-xs mt-gutter-xs border-t border-card-border flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-deep-slate">Total Payable</span>
+            <span id="total-amount" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-slate tabular-nums">₹1,300</span>
+          </div>
+        </div>
+
+        <!-- Full-Width Safety Orange CTA -->
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-light-primary text-light-on-primary hover:bg-cobalt-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-blue transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span id="cta-label" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Pay ₹1,300 &amp; Confirm Booking</span>
+          </button>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-neutral-subtle text-center">Secured by Razorpay · UPI, Cards &amp; NetBanking</p>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.duration-card');
+      var wageLabel = document.getElementById('wage-label');
+      var wageAmount = document.getElementById('wage-amount');
+      var totalAmount = document.getElementById('total-amount');
+      var ctaLabel = document.getElementById('cta-label');
+      var rate = 650;
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var days = Number(card.getAttribute('data-days'));
+          var total = '₹' + (rate * days).toLocaleString('en-IN');
+
+          cards.forEach(function (c) {
+            c.className = 'duration-card rounded border border-card-border bg-card-bg p-3 text-left hover:border-cobalt-blue transition-colors duration-state-change';
+          });
+          card.className = 'duration-card rounded border-2 border-cobalt-blue bg-cobalt-blue-tint p-3 text-left transition-colors duration-state-change';
+
+          wageLabel.textContent = 'Daily Wage (₹650 × ' + days + (days === 1 ? ' Day)' : ' Days)');
+          wageAmount.textContent = total;
+          totalAmount.textContent = total;
+          ctaLabel.textContent = 'Pay ' + total + ' & Confirm Booking';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
