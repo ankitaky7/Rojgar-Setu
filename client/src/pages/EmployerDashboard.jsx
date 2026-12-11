@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import api from '../api/axios';
+import BookingCheckoutModal from '../components/BookingCheckoutModal';
 import { BrandLogo } from '../components/Navbar';
 import RadarMap from '../components/RadarMap';
 import WorkerCard from '../components/WorkerCard';
@@ -49,6 +50,11 @@ export default function EmployerDashboard() {
   const [selectedWorkerId, setSelectedWorkerId] = useState(null);
   const [focusTrigger, setFocusTrigger] = useState(0);
   const [selectedWorkerForHire, setSelectedWorkerForHire] = useState(null);
+
+  const [myBookings, setMyBookings] = useState([]);
+  const [loadingBookings, setLoadingBookings] = useState(false);
+  const [bookingsDrawerOpen, setBookingsDrawerOpen] = useState(false);
+  const [bookingToast, setBookingToast] = useState(null);
 
   const [locationPopoverOpen, setLocationPopoverOpen] = useState(false);
   const [manualLat, setManualLat] = useState('');
@@ -193,6 +199,51 @@ export default function EmployerDashboard() {
       socket.off('map:workerRemoved', handleWorkerRemoved);
     };
   }, [socket, coords, debouncedRadius, selectedSkill]);
+
+  const fetchMyBookings = useCallback(async () => {
+    setLoadingBookings(true);
+    try {
+      const { data } = await api.get('/bookings/my');
+      setMyBookings(Array.isArray(data.bookings) ? data.bookings : []);
+    } catch (_err) {
+      // Non-blocking on initial discovery load
+    } finally {
+      setLoadingBookings(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchMyBookings();
+  }, [fetchMyBookings]);
+
+  // Live booking status updates from worker accept/decline
+  useEffect(() => {
+    if (!socket) return undefined;
+
+    function handleBookingUpdated(payload) {
+      const updated = payload?.booking;
+      if (!updated || !updated._id) return;
+
+      setMyBookings((prev) => {
+        const exists = prev.some((b) => b._id === updated._id);
+        return exists
+          ? prev.map((b) => (b._id === updated._id ? updated : b))
+          : [updated, ...prev];
+      });
+
+      const workerName = updated.workerId?.name || 'Worker';
+      setBookingToast({
+        id: updated._id,
+        status: updated.status,
+        message: `${workerName} ${updated.status === 'accepted' ? 'accepted' : 'declined'} your ${updated.skill} booking.`,
+      });
+    }
+
+    socket.on('booking:updated', handleBookingUpdated);
+    return () => {
+      socket.off('booking:updated', handleBookingUpdated);
+    };
+  }, [socket]);
 
   const filteredWorkers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -392,6 +443,25 @@ export default function EmployerDashboard() {
               {isConnected ? 'Live' : 'Syncing'}
             </span>
 
+            <button
+              type="button"
+              onClick={() => {
+                setBookingsDrawerOpen(true);
+                fetchMyBookings();
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-cobalt-blue-tint border border-cobalt-blue-border text-light-primary hover:bg-cobalt-blue hover:text-light-on-primary font-label text-label-md transition-colors duration-state-change shrink-0"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                receipt_long
+              </span>
+              <span className="hidden sm:inline">My Bookings</span>
+              {myBookings.length > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-light-primary text-light-on-primary text-label-sm tabular-nums leading-none">
+                  {myBookings.length}
+                </span>
+              )}
+            </button>
+
             <div
               className="w-9 h-9 rounded-full bg-deep-slate text-light-on-secondary flex items-center justify-center font-headline text-label-md shrink-0"
               title={user?.name}
@@ -483,19 +553,53 @@ export default function EmployerDashboard() {
         </div>
       </section>
 
-      {/* Optional Non-Blocking Location Notice */}
-      {locationBannerError && (
-        <div className="max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin pt-gutter-md">
-          <div className="rounded bg-warning-tint border border-warning-amber/30 px-3 py-2 flex items-center justify-between gap-gutter-sm text-body-sm text-deep-slate">
-            <span>{locationBannerError}</span>
-            <button
-              type="button"
-              onClick={handleUseBrowserGps}
-              className="font-label text-label-md text-cobalt-blue hover:underline shrink-0"
+      {/* Optional Non-Blocking Location & Booking Status Notices */}
+      {(locationBannerError || bookingToast) && (
+        <div className="max-w-7xl w-full mx-auto px-gutter-md sm:px-page-margin pt-gutter-md flex flex-col gap-gutter-xs">
+          {bookingToast && (
+            <div
+              role="status"
+              className={`rounded border px-3 py-2 flex items-center justify-between gap-gutter-sm text-body-sm ${
+                bookingToast.status === 'accepted'
+                  ? 'bg-emerald-green-tint border-emerald-green-border text-light-tertiary'
+                  : 'bg-light-secondary-container border-card-border text-deep-slate'
+              }`}
             >
-              Retry GPS
-            </button>
-          </div>
+              <span className="font-label text-label-md">{bookingToast.message}</span>
+              <div className="flex items-center gap-gutter-sm shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setBookingsDrawerOpen(true)}
+                  className="font-label text-label-md underline"
+                >
+                  View Bookings
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBookingToast(null)}
+                  aria-label="Dismiss notification"
+                  className="text-neutral-subtle hover:text-deep-slate"
+                >
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    close
+                  </span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {locationBannerError && (
+            <div className="rounded bg-warning-tint border border-warning-amber/30 px-3 py-2 flex items-center justify-between gap-gutter-sm text-body-sm text-deep-slate">
+              <span>{locationBannerError}</span>
+              <button
+                type="button"
+                onClick={handleUseBrowserGps}
+                className="font-label text-label-md text-cobalt-blue hover:underline shrink-0"
+              >
+                Retry GPS
+              </button>
+            </div>
+          )}
         </div>
       )}
 
@@ -599,23 +703,41 @@ export default function EmployerDashboard() {
         )}
       </main>
 
-      {/* Phase 7 Checkout Hook Point Stub Modal */}
+      {/* Razorpay Booking Checkout Modal */}
       {selectedWorkerForHire && (
+        <BookingCheckoutModal
+          worker={selectedWorkerForHire}
+          defaultAddress={locationLabel.includes('Demo') ? 'Sector 5, Salt Lake, Kolkata' : ''}
+          onClose={() => setSelectedWorkerForHire(null)}
+          onBookingConfirmed={(confirmed) => {
+            if (!confirmed) return;
+            setMyBookings((prev) => [confirmed, ...prev.filter((b) => b._id !== confirmed._id)]);
+          }}
+        />
+      )}
+
+      {/* My Bookings Slide-Over Drawer */}
+      {bookingsDrawerOpen && (
         <div
-          className="fixed inset-0 z-50 bg-deep-slate/50 flex items-center justify-center p-gutter-md"
+          className="fixed inset-0 z-50 bg-deep-slate/50 flex justify-end"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="hire-stub-title"
+          aria-labelledby="my-bookings-title"
         >
-          <div className="w-full max-w-[480px] bg-card-bg border border-card-border rounded-lg shadow-2xl overflow-hidden flex flex-col">
+          <div className="w-full max-w-md bg-card-bg border-l border-card-border h-full flex flex-col shadow-2xl">
             <div className="px-gutter-lg py-4 border-b border-card-border flex items-center justify-between">
-              <h2 id="hire-stub-title" className="font-headline text-title-lg text-deep-slate">
-                Confirm Direct Booking
-              </h2>
+              <div>
+                <h2 id="my-bookings-title" className="font-headline text-title-lg text-deep-slate">
+                  My Bookings
+                </h2>
+                <p className="font-body text-body-sm text-neutral-subtle">
+                  Live status updates as workers respond
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={() => setSelectedWorkerForHire(null)}
-                aria-label="Close booking preview"
+                onClick={() => setBookingsDrawerOpen(false)}
+                aria-label="Close bookings drawer"
                 className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-canvas-bg border border-card-border text-neutral-text hover:text-deep-slate"
               >
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
@@ -623,32 +745,95 @@ export default function EmployerDashboard() {
                 </span>
               </button>
             </div>
-            <div className="p-gutter-lg flex flex-col gap-gutter-md">
-              <div className="flex items-center justify-between gap-gutter-md">
-                <div>
-                  <p className="font-title text-title-md text-deep-slate">
-                    {selectedWorkerForHire.name}
-                  </p>
+
+            <div className="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+              {loadingBookings && myBookings.length === 0 ? (
+                <p className="font-body text-body-md text-neutral-text text-center py-gutter-lg">
+                  Loading bookings...
+                </p>
+              ) : myBookings.length === 0 ? (
+                <div className="text-center py-gutter-xl flex flex-col items-center gap-gutter-xs">
+                  <span
+                    className="material-symbols-outlined text-headline-md text-neutral-subtle"
+                    aria-hidden="true"
+                  >
+                    receipt_long
+                  </span>
+                  <p className="font-title text-title-md text-deep-slate">No bookings yet</p>
                   <p className="font-body text-body-sm text-neutral-text">
-                    {(selectedWorkerForHire.skills || []).join(', ')} · ₹
-                    {selectedWorkerForHire.dailyRate}/day
+                    Select any available worker and click Hire Now to book for 1–3 days.
                   </p>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-emerald-green-tint text-light-tertiary font-label text-label-sm">
-                  Selected for Hire
-                </span>
-              </div>
-              <p className="font-body text-body-md text-neutral-text bg-canvas-bg border border-card-border rounded p-3">
-                1–3 day booking options and Razorpay Checkout will be wired into this modal in Phase
-                7.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSelectedWorkerForHire(null)}
-                className="w-full py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-cobalt-blue-hover font-label text-label-lg"
-              >
-                Back to Radar
-              </button>
+              ) : (
+                myBookings.map((booking) => {
+                  const statusStyles = {
+                    accepted:
+                      'bg-emerald-green-tint border-emerald-green-border text-light-tertiary',
+                    requested: 'bg-cobalt-blue-tint border-cobalt-blue-border text-light-primary',
+                    declined:
+                      'bg-light-error-container border-light-error/30 text-light-on-error-container',
+                    pending_payment: 'bg-warning-tint border-warning-amber/30 text-warning-amber',
+                    completed:
+                      'bg-emerald-green-tint border-emerald-green-border text-light-tertiary',
+                  };
+                  const badgeClass =
+                    statusStyles[booking.status] ||
+                    'bg-light-secondary-container border-card-border text-deep-slate';
+                  const statusLabel =
+                    booking.status === 'pending_payment'
+                      ? 'Pending Payment'
+                      : booking.status.charAt(0).toUpperCase() + booking.status.slice(1);
+
+                  return (
+                    <article
+                      key={booking._id}
+                      className="bg-canvas-bg border border-card-border rounded-md p-gutter-md flex flex-col gap-gutter-xs"
+                    >
+                      <div className="flex items-center justify-between gap-gutter-sm">
+                        <h3 className="font-title text-title-md text-deep-slate">
+                          {booking.workerId?.name || 'Worker'}
+                        </h3>
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full border font-label text-label-sm ${badgeClass}`}
+                        >
+                          {statusLabel}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between text-body-sm text-neutral-text">
+                        <span>
+                          {booking.skill} · {booking.durationDays}{' '}
+                          {booking.durationDays === 1 ? 'Day' : 'Days'}
+                        </span>
+                        <span className="font-headline text-title-md text-deep-slate tabular-nums">
+                          ₹{Number(booking.totalAmount).toLocaleString('en-IN')}
+                        </span>
+                      </div>
+
+                      <p className="font-body text-body-sm text-neutral-text">
+                        {booking.workAddress}
+                      </p>
+
+                      {booking.status === 'accepted' && booking.workerId?.phone && (
+                        <div className="pt-gutter-xs border-t border-card-border flex items-center justify-between">
+                          <span className="font-body text-body-sm text-light-tertiary">
+                            Worker Contact
+                          </span>
+                          <a
+                            href={`tel:${booking.workerId.phone}`}
+                            className="inline-flex items-center gap-1 font-label text-label-md text-cobalt-blue hover:underline tabular-nums"
+                          >
+                            <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
+                              call
+                            </span>
+                            {booking.workerId.phone}
+                          </a>
+                        </div>
+                      )}
+                    </article>
+                  );
+                })
+              )}
             </div>
           </div>
         </div>
